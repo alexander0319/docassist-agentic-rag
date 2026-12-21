@@ -1,0 +1,6 @@
+{
+  "attempts": 2,
+  "finished": 2,
+  "median_attempt_seconds": 6.902505015500083,
+  "quality": "No automatic semantic grade. Fill quality_review.csv; failed attempts count as zero."
+}

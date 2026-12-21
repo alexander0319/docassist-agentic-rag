@@ -1,0 +1,3 @@
+question_id,repetition,status,elapsed_seconds,model_seconds,tool_seconds,packing_seconds,model_calls,tool_calls,input_tokens,output_tokens,peak_rss_bytes,peak_vram_allocated_bytes,peak_vram_reserved_bytes,cache_hits,cache_misses
+dev-02,0,finished,9.252406648000033,9.114318654000272,0.005451723999613023,0.10710574800032191,3,3,4470,142,5570609152,8466433024,8598323200,0,1
+dev-01,0,finished,8.031546161999813,7.9109172400003445,0.006228754999483499,0.09258648200011521,3,3,4450,113,5570686976,8455983616,8598323200,0,1

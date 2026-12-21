@@ -1,0 +1,2 @@
+question_id,repetition,status,answer,citations,abstain,correctness_0_5,grounding_0_3,uncertainty_version_0_2,notes
+update-01,0,finished,Action limit: 3 per request; Report path: artifacts/report.json; Input limit: 4096 tokens; Approved Transformers version: v4.57.1,"[""C01482"", ""C01483""]",False,5,3,2,Проверены фактические значения политики для этого состояния корпуса и путь к отчёту.

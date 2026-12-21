@@ -1,0 +1,513 @@
+
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching 10 files:  10%|█         | 1/10 [00:00<00:03,  2.44it/s]
+Fetching 10 files:  40%|████      | 4/10 [00:59<01:35, 15.98s/it]
+Fetching 10 files: 100%|██████████| 10/10 [00:59<00:00,  5.93s/it]
+Qwen/Qwen3-4B-Instruct-2507 cdbee75f17c01a7cc42f958dc650907174af0554 59.43853692899995
+
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]
+Fetching 11 files:   9%|▉         | 1/11 [00:00<00:01,  8.84it/s]
+Fetching 11 files:  45%|████▌     | 5/11 [00:00<00:01,  5.61it/s]
+Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 12.61it/s]
+sentence-transformers/all-MiniLM-L6-v2 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 0.9827710680000337
+results/F_reference
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797679431.551044    1727 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]
+Loading checkpoint shards:  33%|███▎      | 1/3 [00:16<00:33, 16.70s/it]
+Loading checkpoint shards:  67%|██████▋   | 2/3 [00:33<00:16, 16.55s/it]
+Loading checkpoint shards: 100%|██████████| 3/3 [00:33<00:00,  9.16s/it]
+Loading checkpoint shards: 100%|██████████| 3/3 [00:33<00:00, 11.17s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+dev-20 0 finished 4.56 seconds
+dev-15 0 finished 4.84 seconds
+dev-11 0 budget_exhausted 13.77 seconds
+dev-27 0 budget_exhausted 6.07 seconds
+dev-23 0 finished 4.14 seconds
+dev-07 0 finished 4.77 seconds
+dev-06 0 finished 4.93 seconds
+dev-13 0 finished 4.33 seconds
+dev-12 0 finished 5.08 seconds
+dev-16 0 finished 4.3 seconds
+dev-10 0 finished 4.46 seconds
+dev-26 0 finished 6.48 seconds
+dev-30 0 finished 6.63 seconds
+dev-22 0 budget_exhausted 12.03 seconds
+dev-17 0 finished 6.28 seconds
+dev-28 0 budget_exhausted 9.58 seconds
+dev-02 0 finished 4.92 seconds
+dev-14 0 finished 4.95 seconds
+dev-19 0 finished 5.51 seconds
+dev-03 0 finished 4.77 seconds
+dev-18 0 finished 4.61 seconds
+dev-29 0 budget_exhausted 6.5 seconds
+dev-05 0 finished 4.07 seconds
+dev-25 0 finished 4.59 seconds
+dev-08 0 finished 4.49 seconds
+dev-09 0 finished 5.61 seconds
+dev-24 0 budget_exhausted 9.05 seconds
+dev-01 0 finished 4.99 seconds
+dev-04 0 finished 4.56 seconds
+dev-21 0 finished 4.44 seconds
+dev-30 1 finished 7.05 seconds
+dev-24 1 budget_exhausted 9.4 seconds
+dev-26 1 finished 6.0 seconds
+dev-28 1 budget_exhausted 9.22 seconds
+dev-19 1 finished 5.06 seconds
+dev-08 1 finished 5.03 seconds
+dev-13 1 finished 4.51 seconds
+dev-18 1 finished 4.25 seconds
+dev-03 1 finished 5.47 seconds
+dev-11 1 budget_exhausted 14.11 seconds
+dev-07 1 finished 4.2 seconds
+dev-09 1 finished 5.77 seconds
+dev-21 1 finished 4.46 seconds
+dev-06 1 finished 5.03 seconds
+dev-29 1 budget_exhausted 7.07 seconds
+dev-14 1 finished 4.93 seconds
+dev-17 1 finished 6.26 seconds
+dev-01 1 finished 4.42 seconds
+dev-16 1 finished 4.48 seconds
+dev-20 1 finished 5.01 seconds
+dev-27 1 budget_exhausted 5.84 seconds
+dev-04 1 finished 5.15 seconds
+dev-22 1 budget_exhausted 12.02 seconds
+dev-12 1 finished 4.65 seconds
+dev-15 1 finished 4.57 seconds
+dev-05 1 finished 4.59 seconds
+dev-25 1 finished 4.15 seconds
+dev-23 1 finished 4.14 seconds
+dev-10 1 finished 4.69 seconds
+dev-02 1 finished 4.84 seconds
+dev-02 2 finished 5.17 seconds
+dev-20 2 finished 4.78 seconds
+dev-29 2 budget_exhausted 6.45 seconds
+dev-15 2 finished 5.01 seconds
+dev-30 2 finished 6.43 seconds
+dev-28 2 budget_exhausted 9.25 seconds
+dev-03 2 finished 4.78 seconds
+dev-16 2 finished 4.82 seconds
+dev-22 2 budget_exhausted 11.89 seconds
+dev-07 2 finished 4.22 seconds
+dev-11 2 budget_exhausted 14.21 seconds
+dev-05 2 finished 4.23 seconds
+dev-12 2 finished 4.95 seconds
+dev-09 2 finished 5.35 seconds
+dev-24 2 budget_exhausted 9.34 seconds
+dev-25 2 finished 4.17 seconds
+dev-19 2 finished 5.69 seconds
+dev-21 2 finished 4.43 seconds
+dev-26 2 finished 6.56 seconds
+dev-27 2 budget_exhausted 5.88 seconds
+dev-01 2 finished 4.57 seconds
+dev-10 2 finished 4.5 seconds
+dev-08 2 finished 4.53 seconds
+dev-13 2 finished 4.77 seconds
+dev-06 2 finished 5.1 seconds
+dev-04 2 finished 4.56 seconds
+dev-23 2 finished 4.7 seconds
+dev-18 2 finished 4.26 seconds
+dev-17 2 finished 5.85 seconds
+dev-14 2 finished 5.18 seconds
+{'attempts': 90, 'finished': 72, 'median_attempt_seconds': 4.949786302000007, 'quality': 'No automatic semantic grade. Fill quality_review.csv; failed attempts count as zero.'}
+results/F_efficient_final
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.1. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+dev-20 0 finished 2.86 seconds
+dev-15 0 finished 3.36 seconds
+dev-11 0 finished 3.26 seconds
+dev-27 0 finished 3.46 seconds
+dev-23 0 finished 3.05 seconds
+dev-07 0 finished 4.13 seconds
+dev-06 0 finished 4.31 seconds
+dev-13 0 finished 4.23 seconds
+dev-12 0 finished 3.38 seconds
+dev-16 0 finished 4.92 seconds
+dev-10 0 finished 3.95 seconds
+dev-26 0 finished 3.22 seconds
+dev-30 0 finished 3.78 seconds
+dev-22 0 finished 4.11 seconds
+dev-17 0 finished 4.38 seconds
+dev-28 0 finished 3.63 seconds
+dev-02 0 finished 4.82 seconds
+dev-14 0 finished 3.22 seconds
+dev-19 0 finished 3.39 seconds
+dev-03 0 finished 3.98 seconds
+dev-18 0 finished 4.79 seconds
+dev-29 0 finished 3.15 seconds
+dev-05 0 finished 4.27 seconds
+dev-25 0 finished 3.33 seconds
+dev-08 0 finished 4.2 seconds
+dev-09 0 finished 3.99 seconds
+dev-24 0 finished 3.49 seconds
+dev-01 0 finished 4.25 seconds
+dev-04 0 finished 3.63 seconds
+dev-21 0 finished 4.01 seconds
+dev-30 1 finished 3.59 seconds
+dev-24 1 finished 3.43 seconds
+dev-26 1 finished 3.66 seconds
+dev-28 1 finished 3.45 seconds
+dev-19 1 finished 3.36 seconds
+dev-08 1 finished 4.5 seconds
+dev-13 1 finished 4.26 seconds
+dev-18 1 finished 4.91 seconds
+dev-03 1 finished 3.98 seconds
+dev-11 1 finished 3.29 seconds
+dev-07 1 finished 4.1 seconds
+dev-09 1 finished 3.76 seconds
+dev-21 1 finished 4.03 seconds
+dev-06 1 finished 3.77 seconds
+dev-29 1 finished 3.13 seconds
+dev-14 1 finished 3.67 seconds
+dev-17 1 finished 4.41 seconds
+dev-01 1 finished 4.17 seconds
+dev-16 1 finished 4.9 seconds
+dev-20 1 finished 2.87 seconds
+dev-27 1 finished 3.15 seconds
+dev-04 1 finished 3.71 seconds
+dev-22 1 finished 4.18 seconds
+dev-12 1 finished 3.34 seconds
+dev-15 1 finished 3.41 seconds
+dev-05 1 finished 4.14 seconds
+dev-25 1 finished 3.32 seconds
+dev-23 1 finished 3.06 seconds
+dev-10 1 finished 4.21 seconds
+dev-02 1 finished 4.63 seconds
+dev-02 2 finished 4.59 seconds
+dev-20 2 finished 3.09 seconds
+dev-29 2 finished 3.3 seconds
+dev-15 2 finished 3.37 seconds
+dev-30 2 finished 3.53 seconds
+dev-28 2 finished 3.97 seconds
+dev-03 2 finished 3.56 seconds
+dev-16 2 finished 4.33 seconds
+dev-22 2 finished 4.47 seconds
+dev-07 2 finished 4.1 seconds
+dev-11 2 finished 3.21 seconds
+dev-05 2 finished 3.87 seconds
+dev-12 2 finished 3.46 seconds
+dev-09 2 finished 3.59 seconds
+dev-24 2 finished 3.42 seconds
+dev-25 2 finished 3.85 seconds
+dev-19 2 finished 3.35 seconds
+dev-21 2 finished 3.76 seconds
+dev-26 2 finished 3.4 seconds
+dev-27 2 finished 3.35 seconds
+dev-01 2 finished 4.17 seconds
+dev-10 2 finished 3.92 seconds
+dev-08 2 finished 4.57 seconds
+dev-13 2 finished 4.2 seconds
+dev-06 2 finished 3.77 seconds
+dev-04 2 finished 3.81 seconds
+dev-23 2 finished 3.02 seconds
+dev-18 2 finished 4.79 seconds
+dev-17 2 finished 4.89 seconds
+dev-14 2 finished 3.18 seconds
+{'attempts': 90, 'finished': 90, 'median_attempt_seconds': 3.765558141500037, 'quality': 'No automatic semantic grade. Fill quality_review.csv; failed attempts count as zero.'}
+results/Q_quality_final
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797680375.075797    6215 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]
+Loading checkpoint shards:  33%|███▎      | 1/3 [00:16<00:32, 16.39s/it]
+Loading checkpoint shards:  67%|██████▋   | 2/3 [00:32<00:16, 16.38s/it]
+Loading checkpoint shards: 100%|██████████| 3/3 [00:33<00:00,  9.07s/it]
+Loading checkpoint shards: 100%|██████████| 3/3 [00:33<00:00, 11.04s/it]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.1. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+dev-20 0 finished 5.02 seconds
+dev-15 0 finished 8.11 seconds
+dev-11 0 finished 6.13 seconds
+dev-27 0 finished 3.51 seconds
+dev-23 0 finished 9.17 seconds
+dev-07 0 finished 9.3 seconds
+dev-06 0 finished 7.62 seconds
+dev-13 0 finished 9.4 seconds
+dev-12 0 finished 9.23 seconds
+dev-16 0 finished 8.84 seconds
+dev-10 0 finished 7.19 seconds
+dev-26 0 finished 4.44 seconds
+dev-30 0 finished 4.54 seconds
+dev-22 0 finished 7.93 seconds
+dev-17 0 finished 8.97 seconds
+dev-28 0 finished 4.27 seconds
+dev-02 0 finished 8.02 seconds
+dev-14 0 finished 4.35 seconds
+dev-19 0 finished 6.77 seconds
+dev-03 0 finished 7.22 seconds
+dev-18 0 finished 8.62 seconds
+dev-29 0 finished 4.76 seconds
+dev-05 0 finished 7.61 seconds
+dev-25 0 finished 7.84 seconds
+dev-08 0 finished 7.44 seconds
+dev-09 0 finished 8.61 seconds
+dev-24 0 finished 7.65 seconds
+dev-01 0 finished 7.77 seconds
+dev-04 0 finished 8.52 seconds
+dev-21 0 finished 7.81 seconds
+dev-30 1 finished 4.28 seconds
+dev-24 1 finished 7.34 seconds
+dev-26 1 finished 4.81 seconds
+dev-28 1 finished 4.25 seconds
+dev-19 1 finished 7.01 seconds
+dev-08 1 finished 7.43 seconds
+dev-13 1 finished 9.27 seconds
+dev-18 1 finished 8.75 seconds
+dev-03 1 finished 7.11 seconds
+dev-11 1 finished 6.4 seconds
+dev-07 1 finished 9.13 seconds
+dev-09 1 finished 8.38 seconds
+dev-21 1 finished 7.91 seconds
+dev-06 1 finished 7.32 seconds
+dev-29 1 finished 4.94 seconds
+dev-14 1 finished 4.3 seconds
+dev-17 1 finished 9.02 seconds
+dev-01 1 finished 7.93 seconds
+dev-16 1 finished 9.03 seconds
+dev-20 1 finished 5.08 seconds
+dev-27 1 finished 3.6 seconds
+dev-04 1 finished 8.63 seconds
+dev-22 1 finished 8.05 seconds
+dev-12 1 finished 8.97 seconds
+dev-15 1 finished 8.73 seconds
+dev-05 1 finished 7.45 seconds
+dev-25 1 finished 7.51 seconds
+dev-23 1 finished 8.86 seconds
+dev-10 1 finished 7.1 seconds
+dev-02 1 finished 8.28 seconds
+dev-02 2 finished 7.89 seconds
+dev-20 2 finished 4.9 seconds
+dev-29 2 finished 4.57 seconds
+dev-15 2 finished 8.75 seconds
+dev-30 2 finished 4.05 seconds
+dev-28 2 finished 4.53 seconds
+dev-03 2 finished 7.15 seconds
+dev-16 2 finished 9.34 seconds
+dev-22 2 finished 8.16 seconds
+dev-07 2 finished 8.88 seconds
+dev-11 2 finished 6.32 seconds
+dev-05 2 finished 7.44 seconds
+dev-12 2 finished 9.06 seconds
+dev-09 2 finished 8.79 seconds
+dev-24 2 finished 7.24 seconds
+dev-25 2 finished 7.63 seconds
+dev-19 2 finished 6.45 seconds
+dev-21 2 finished 7.72 seconds
+dev-26 2 finished 4.48 seconds
+dev-27 2 finished 3.9 seconds
+dev-01 2 finished 7.67 seconds
+dev-10 2 finished 7.42 seconds
+dev-08 2 finished 7.66 seconds
+dev-13 2 finished 9.11 seconds
+dev-06 2 finished 7.57 seconds
+dev-04 2 finished 8.36 seconds
+dev-23 2 finished 8.81 seconds
+dev-18 2 finished 8.54 seconds
+dev-17 2 finished 8.94 seconds
+dev-14 2 finished 4.36 seconds
+{'attempts': 90, 'finished': 90, 'median_attempt_seconds': 7.640830818999916, 'quality': 'No automatic semantic grade. Fill quality_review.csv; failed attempts count as zero.'}
+results/R_efficient_final
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797681092.019550    9367 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]
+Loading checkpoint shards:  33%|███▎      | 1/3 [00:16<00:32, 16.31s/it]
+Loading checkpoint shards:  67%|██████▋   | 2/3 [00:32<00:16, 16.33s/it]
+Loading checkpoint shards: 100%|██████████| 3/3 [00:33<00:00,  9.04s/it]
+Loading checkpoint shards: 100%|██████████| 3/3 [00:33<00:00, 11.00s/it]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.1. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+dev-20 0 finished 3.24 seconds
+dev-15 0 finished 3.35 seconds
+dev-11 0 finished 3.15 seconds
+dev-27 0 finished 3.08 seconds
+dev-23 0 finished 3.47 seconds
+dev-07 0 finished 4.08 seconds
+dev-06 0 finished 3.7 seconds
+dev-13 0 finished 4.74 seconds
+dev-12 0 finished 3.35 seconds
+dev-16 0 finished 4.37 seconds
+dev-10 0 finished 4.45 seconds
+dev-26 0 finished 3.37 seconds
+dev-30 0 finished 3.58 seconds
+dev-22 0 finished 4.28 seconds
+dev-17 0 finished 4.67 seconds
+dev-28 0 finished 3.46 seconds
+dev-02 0 finished 4.79 seconds
+dev-14 0 finished 3.3 seconds
+dev-19 0 finished 3.33 seconds
+dev-03 0 finished 3.54 seconds
+dev-18 0 finished 5.27 seconds
+dev-29 0 finished 3.09 seconds
+dev-05 0 finished 3.59 seconds
+dev-25 0 finished 3.69 seconds
+dev-08 0 finished 4.22 seconds
+dev-09 0 finished 3.57 seconds
+dev-24 0 finished 3.63 seconds
+dev-01 0 finished 4.45 seconds
+dev-04 0 finished 3.42 seconds
+dev-21 0 finished 3.79 seconds
+dev-30 1 finished 3.99 seconds
+dev-24 1 finished 3.48 seconds
+dev-26 1 finished 3.21 seconds
+dev-28 1 finished 3.74 seconds
+dev-19 1 finished 3.44 seconds
+dev-08 1 finished 4.18 seconds
+dev-13 1 finished 4.38 seconds
+dev-18 1 finished 5.05 seconds
+dev-03 1 finished 3.54 seconds
+dev-11 1 finished 3.23 seconds
+dev-07 1 finished 4.46 seconds
+dev-09 1 finished 3.58 seconds
+dev-21 1 finished 3.78 seconds
+dev-06 1 finished 4.15 seconds
+dev-29 1 finished 3.12 seconds
+dev-14 1 finished 3.21 seconds
+dev-17 1 finished 4.78 seconds
+dev-01 1 finished 4.27 seconds
+dev-16 1 finished 4.38 seconds
+dev-20 1 finished 3.16 seconds
+dev-27 1 finished 3.29 seconds
+dev-04 1 finished 3.42 seconds
+dev-22 1 finished 3.97 seconds
+dev-12 1 finished 3.77 seconds
+dev-15 1 finished 3.38 seconds
+dev-05 1 finished 3.63 seconds
+dev-25 1 finished 3.59 seconds
+dev-23 1 finished 3.2 seconds
+dev-10 1 finished 3.93 seconds
+dev-02 1 finished 4.59 seconds
+dev-02 2 finished 5.03 seconds
+dev-20 2 finished 2.86 seconds
+dev-29 2 finished 3.14 seconds
+dev-15 2 finished 3.88 seconds
+dev-30 2 finished 3.59 seconds
+dev-28 2 finished 3.44 seconds
+dev-03 2 finished 3.69 seconds
+dev-16 2 finished 4.65 seconds
+dev-22 2 finished 3.94 seconds
+dev-07 2 finished 4.27 seconds
+dev-11 2 finished 3.44 seconds
+dev-05 2 finished 3.63 seconds
+dev-12 2 finished 3.34 seconds
+dev-09 2 finished 4.17 seconds
+dev-24 2 finished 3.43 seconds
+dev-25 2 finished 3.33 seconds
+dev-19 2 finished 3.48 seconds
+dev-21 2 finished 4.11 seconds
+dev-26 2 finished 3.18 seconds
+dev-27 2 finished 3.18 seconds
+dev-01 2 finished 4.7 seconds
+dev-10 2 finished 3.93 seconds
+dev-08 2 finished 4.18 seconds
+dev-13 2 finished 4.75 seconds
+dev-06 2 finished 3.72 seconds
+dev-04 2 finished 3.43 seconds
+dev-23 2 finished 3.28 seconds
+dev-18 2 finished 4.93 seconds
+dev-17 2 finished 4.44 seconds
+dev-14 2 finished 3.46 seconds
+{'attempts': 90, 'finished': 90, 'median_attempt_seconds': 3.627510187500093, 'quality': 'No automatic semantic grade. Fill quality_review.csv; failed attempts count as zero.'}
+results/R_reference
+dev-20 0 finished 4.67 seconds
+dev-15 0 finished 4.58 seconds
+dev-11 0 budget_exhausted 14.5 seconds
+dev-27 0 budget_exhausted 5.89 seconds
+dev-23 0 finished 4.13 seconds
+dev-07 0 finished 4.83 seconds
+dev-06 0 finished 5.07 seconds
+dev-13 0 finished 4.76 seconds
+dev-12 0 finished 4.83 seconds
+dev-16 0 finished 4.33 seconds
+dev-10 0 finished 4.76 seconds
+dev-26 0 finished 5.95 seconds
+dev-30 0 finished 7.04 seconds
+dev-22 0 budget_exhausted 11.98 seconds
+dev-17 0 finished 5.68 seconds
+dev-28 0 budget_exhausted 9.28 seconds
+dev-02 0 finished 4.84 seconds
+dev-14 0 finished 5.5 seconds
+dev-19 0 finished 5.08 seconds
+dev-03 0 finished 4.79 seconds
+dev-18 0 finished 4.67 seconds
+dev-29 0 budget_exhausted 6.49 seconds
+dev-05 0 finished 4.72 seconds
+dev-25 0 finished 4.14 seconds
+dev-08 0 finished 4.55 seconds
+dev-09 0 finished 5.86 seconds
+dev-24 0 budget_exhausted 9.39 seconds
+dev-01 0 finished 4.48 seconds
+dev-04 0 finished 4.57 seconds
+dev-21 0 finished 5.02 seconds
+dev-30 1 finished 6.56 seconds
+dev-24 1 budget_exhausted 9.35 seconds
+dev-26 1 finished 6.12 seconds
+dev-28 1 budget_exhausted 9.07 seconds
+dev-19 1 finished 5.64 seconds
+dev-08 1 finished 4.55 seconds
+dev-13 1 finished 4.46 seconds
+dev-18 1 finished 4.77 seconds
+dev-03 1 finished 4.79 seconds
+dev-11 1 budget_exhausted 14.2 seconds
+dev-07 1 finished 4.84 seconds
+dev-09 1 finished 5.34 seconds
+dev-21 1 finished 4.44 seconds
+dev-06 1 finished 5.4 seconds
+dev-29 1 budget_exhausted 6.5 seconds
+dev-14 1 finished 5.46 seconds
+dev-17 1 finished 5.65 seconds
+dev-01 1 finished 5.01 seconds
+dev-16 1 finished 4.35 seconds
+dev-20 1 finished 4.65 seconds
+dev-27 1 budget_exhausted 6.37 seconds
+dev-04 1 finished 4.54 seconds
+dev-22 1 budget_exhausted 11.94 seconds
+dev-12 1 finished 5.12 seconds
+dev-15 1 finished 4.61 seconds
+dev-05 1 finished 4.06 seconds
+dev-25 1 finished 4.72 seconds
+dev-23 1 finished 4.14 seconds
+dev-10 1 finished 4.18 seconds
+dev-02 1 finished 5.46 seconds
+dev-02 2 finished 4.89 seconds
+dev-20 2 finished 5.01 seconds
+dev-29 2 budget_exhausted 6.55 seconds
+dev-15 2 finished 4.68 seconds
+dev-30 2 finished 6.81 seconds
+dev-28 2 budget_exhausted 9.26 seconds
+dev-03 2 finished 4.78 seconds
+dev-16 2 finished 4.53 seconds
+dev-22 2 budget_exhausted 11.79 seconds
+dev-07 2 finished 4.62 seconds
+dev-11 2 budget_exhausted 14.14 seconds
+dev-05 2 finished 4.11 seconds
+dev-12 2 finished 5.23 seconds
+dev-09 2 finished 5.37 seconds
+dev-24 2 budget_exhausted 9.3 seconds
+dev-25 2 finished 4.21 seconds
+dev-19 2 finished 5.51 seconds
+dev-21 2 finished 4.49 seconds
+dev-26 2 finished 5.95 seconds
+dev-27 2 budget_exhausted 6.2 seconds
+dev-01 2 finished 4.45 seconds
+dev-10 2 finished 4.76 seconds
+dev-08 2 finished 4.55 seconds
+dev-13 2 finished 4.45 seconds
+dev-06 2 finished 5.55 seconds
+dev-04 2 finished 4.54 seconds
+dev-23 2 finished 4.44 seconds
+dev-18 2 finished 4.39 seconds
+dev-17 2 finished 5.65 seconds
+dev-14 2 finished 5.52 seconds
+{'attempts': 90, 'finished': 72, 'median_attempt_seconds': 4.95071070500012, 'quality': 'No automatic semantic grade. Fill quality_review.csv; failed attempts count as zero.'}
+F {'eligible': False, 'reason': 'At least one failed/unfinished request; cannot claim a qualifying speedup.'}
+R {'eligible': False, 'reason': 'At least one failed/unfinished request; cannot claim a qualifying speedup.'}

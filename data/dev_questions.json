@@ -1,0 +1,562 @@
+[
+  {
+    "category": "single",
+    "question": "In Transformers v4.57.1, what does a KV cache store, and which work does it avoid during autoregressive inference?",
+    "evidence_docs": [
+      "tf457:cache_explanation"
+    ],
+    "expected_points": [
+      "Past per-layer key/value tensors",
+      "Reuses previous tokens instead of recomputing their K/V; new token still requires computation"
+    ],
+    "expected_abstain": false,
+    "id": "dev-01",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/cache_explanation.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "single",
+    "question": "For Transformers v4.57.1, compare DynamicCache and StaticCache: growth, compilation and wasted capacity.",
+    "evidence_docs": [
+      "tf457:kv_cache"
+    ],
+    "expected_points": [
+      "Dynamic grows with generated tokens and does not support compilation in this snapshot",
+      "Static preallocates maximum capacity, supports compilation, can waste memory and masked attention work"
+    ],
+    "expected_abstain": false,
+    "id": "dev-02",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "single",
+    "question": "In Transformers v4.57.1, when could KV-cache offloading help, and why is lower latency not guaranteed?",
+    "evidence_docs": [
+      "tf457:kv_cache"
+    ],
+    "expected_points": [
+      "Moves most layer caches to CPU, keeps current layer on GPU",
+      "Can avoid GPU OOM",
+      "Transfers can lower throughput; benchmark rather than assume speedup"
+    ],
+    "expected_abstain": false,
+    "id": "dev-03",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "single",
+    "question": "In Transformers v4.57.1, why might a quantized KV cache be a poor latency choice for a short request that already fits in GPU memory?",
+    "evidence_docs": [
+      "tf457:kv_cache"
+    ],
+    "expected_points": [
+      "Quantization reduces KV memory",
+      "Conversion overhead can hurt latency when short context and sufficient GPU memory"
+    ],
+    "expected_abstain": false,
+    "id": "dev-04",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "single",
+    "question": "In Transformers v4.57.1 chat templating, why should add_special_tokens=False be used when separately tokenizing a string already formatted by apply_chat_template?",
+    "evidence_docs": [
+      "tf457:chat_templating"
+    ],
+    "expected_points": [
+      "Template normally includes required special tokens",
+      "Adding special tokens again may duplicate them and hurt performance"
+    ],
+    "expected_abstain": false,
+    "id": "dev-05",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/chat_templating.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "single",
+    "question": "In Transformers v4.57.1, explain why add_generation_prompt and continue_final_message should not be enabled together.",
+    "evidence_docs": [
+      "tf457:chat_templating"
+    ],
+    "expected_points": [
+      "First starts a new assistant message",
+      "Second continues the last message by removing its ending",
+      "Conflicting operations; enabling both raises an error"
+    ],
+    "expected_abstain": false,
+    "id": "dev-06",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/chat_templating.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "single",
+    "question": "In Accelerate v1.10.1, what does device_map=\"auto\" do when the model weights do not fit on the GPU?",
+    "evidence_docs": [
+      "acc110:concept_guides/big_model_inference"
+    ],
+    "expected_points": [
+      "Fills GPU memory, then CPU RAM, then disk as needed",
+      "This is placement/offloading, not a guarantee of inference speed"
+    ],
+    "expected_abstain": false,
+    "id": "dev-07",
+    "evidence_urls": [
+      "https://github.com/huggingface/accelerate/blob/623cc0ba588d192c77758939a6e340adf07edd4f/docs/source/concept_guides/big_model_inference.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "single",
+    "question": "According to Transformers v4.57.1 bitsandbytes documentation, are CPU-offloaded LLM.int8 weights stored as int8? Explain.",
+    "evidence_docs": [
+      "tf457:quantization/bitsandbytes"
+    ],
+    "expected_points": [
+      "No: offloaded CPU weights are stored as float32",
+      "GPU quantization does not imply all CPU storage is int8"
+    ],
+    "expected_abstain": false,
+    "id": "dev-08",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/quantization/bitsandbytes.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "multi",
+    "question": "Using Transformers v4.57.1, distinguish 4-bit weight quantization from KV-cache quantization. Can enabling one be assumed to enable the other?",
+    "evidence_docs": [
+      "tf457:quantization/bitsandbytes",
+      "tf457:kv_cache"
+    ],
+    "expected_points": [
+      "Weight quantization changes stored model weights/linear layers",
+      "KV quantization changes runtime attention state",
+      "Separate configurations; no automatic equivalence"
+    ],
+    "expected_abstain": false,
+    "id": "dev-09",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/quantization/bitsandbytes.md",
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "multi",
+    "question": "For Transformers v4.57.1, why is StaticCache plus compilation worth testing on similarly sized repeated requests, and why should you separate compilation warm-up from steady-state measurements?",
+    "evidence_docs": [
+      "tf457:kv_cache",
+      "tf457:llm_optims"
+    ],
+    "expected_points": [
+      "Fixed shapes enable compilation",
+      "Similar lengths reduce wasted reserved capacity",
+      "First calls compile; shape/batch/output changes may recompile; no universal speedup"
+    ],
+    "expected_abstain": false,
+    "id": "dev-10",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md",
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/llm_optims.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "multi",
+    "question": "Compare weight offloading in Accelerate v1.10.1 with KV-cache offloading in Transformers v4.57.1. What moves, and what trade-off do both introduce?",
+    "evidence_docs": [
+      "acc110:concept_guides/big_model_inference",
+      "tf457:kv_cache"
+    ],
+    "expected_points": [
+      "Model weights versus per-layer past K/V tensors",
+      "GPU memory savings at cost of CPU/GPU transfers",
+      "Neither universally accelerates inference"
+    ],
+    "expected_abstain": false,
+    "id": "dev-11",
+    "evidence_urls": [
+      "https://github.com/huggingface/accelerate/blob/623cc0ba588d192c77758939a6e340adf07edd4f/docs/source/concept_guides/big_model_inference.md",
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "multi",
+    "question": "For Transformers v4.57.1, explain how chat formatting and cache_position matter when writing a custom multi-turn generation loop.",
+    "evidence_docs": [
+      "tf457:chat_templating",
+      "tf457:cache_explanation"
+    ],
+    "expected_points": [
+      "Use model-specific role/control token format",
+      "Absolute cache positions must match cached and new tokens",
+      "Attention mask spans old and new tokens; do not blindly restart position or reuse unrelated state"
+    ],
+    "expected_abstain": false,
+    "id": "dev-12",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/chat_templating.md",
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/cache_explanation.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "multi",
+    "question": "A Transformers v4.57.1 model fits after 4-bit loading but runs out of GPU memory on a much longer prompt. Why is this plausible, and which separate cache setting is worth investigating?",
+    "evidence_docs": [
+      "tf457:quantization/bitsandbytes",
+      "tf457:kv_cache"
+    ],
+    "expected_points": [
+      "Reduced weights are not total inference memory",
+      "KV state grows with context",
+      "Investigate offloaded or quantized KV cache and measure trade-offs; no proof of exact OOM cause"
+    ],
+    "expected_abstain": false,
+    "id": "dev-13",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/quantization/bitsandbytes.md",
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "multi",
+    "question": "Explain how a model-specific chat template and retrieval evidence consume the same reader input budget, using Transformers v4.57.1 documentation. Why is counting only document words insufficient?",
+    "evidence_docs": [
+      "tf457:chat_templating",
+      "tf457:fast_tokenizers"
+    ],
+    "expected_points": [
+      "Template adds roles/control tokens",
+      "Tokenizer maps text to model tokens rather than word count",
+      "Count complete rendered chat; reserve budget for question/instructions and evidence headers"
+    ],
+    "expected_abstain": false,
+    "id": "dev-14",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/chat_templating.md",
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/fast_tokenizers.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "multi",
+    "question": "A colleague claims loading quantized weights makes compiling a dynamically growing KV cache unnecessary. In Transformers v4.57.1, which two different bottlenecks are being confused?",
+    "evidence_docs": [
+      "tf457:quantization/bitsandbytes",
+      "tf457:llm_optims"
+    ],
+    "expected_points": [
+      "Weight storage precision versus shape stability and decoding compute",
+      "Static cache helps compile; quantized weight setting alone does not make cache static"
+    ],
+    "expected_abstain": false,
+    "id": "dev-15",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/quantization/bitsandbytes.md",
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/llm_optims.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "multi",
+    "question": "For the current fictional LabDesk corpus, give the retrieval-action limit, input-token limit, report path and approved Transformers version.",
+    "evidence_docs": [
+      "labdesk:policy",
+      "labdesk:environment"
+    ],
+    "expected_points": [
+      "Three retrieval actions",
+      "4096 input tokens",
+      "artifacts/report.json",
+      "Transformers v4.57.1; policy/environment jointly authoritative"
+    ],
+    "expected_abstain": false,
+    "id": "dev-16",
+    "evidence_urls": [
+      "course://labdesk/policy",
+      "course://labdesk/environment"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "multi",
+    "question": "For LabDesk, explain why its default CPU retrieval index and SDPA reader are not evidence that all computation must run on CPU. Include the approved software versions.",
+    "evidence_docs": [
+      "labdesk:environment",
+      "labdesk:policy"
+    ],
+    "expected_points": [
+      "CPU applies to retrieval index; single T4 target and SDPA reader are separately specified",
+      "Transformers v4.57.1 and Accelerate v1.10.1",
+      "Policy does not imply CPU-only generation"
+    ],
+    "expected_abstain": false,
+    "id": "dev-17",
+    "evidence_urls": [
+      "course://labdesk/environment",
+      "course://labdesk/policy"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "multi",
+    "question": "For fictional incident LD-17, distinguish an observation from a hypothesis about memory, then name a cache strategy in the approved Transformers snapshot that could be tested.",
+    "evidence_docs": [
+      "labdesk:incident",
+      "labdesk:environment",
+      "tf457:kv_cache"
+    ],
+    "expected_points": [
+      "Observed model loaded then failed with larger prompt/output",
+      "Missing telemetry means exact cause unproven",
+      "KV offloading or quantization is a testable mitigation with transfer/quantization trade-offs"
+    ],
+    "expected_abstain": false,
+    "id": "dev-18",
+    "evidence_urls": [
+      "course://labdesk/incident",
+      "course://labdesk/environment",
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "multi",
+    "question": "An engineer proposes Accelerate device_map=\"auto\" for LabDesk to fit weights and quantized KV state to fit long context. Use the approved documentation to explain why these are separate controls.",
+    "evidence_docs": [
+      "labdesk:environment",
+      "acc110:concept_guides/big_model_inference",
+      "tf457:kv_cache"
+    ],
+    "expected_points": [
+      "Approved Accelerate1.10.1/Transformers4.57.1",
+      "device_map places weights across GPU CPU disk",
+      "Quantized cache reduces runtime KV values, separate from weight placement"
+    ],
+    "expected_abstain": false,
+    "id": "dev-19",
+    "evidence_urls": [
+      "course://labdesk/environment",
+      "https://github.com/huggingface/accelerate/blob/623cc0ba588d192c77758939a6e340adf07edd4f/docs/source/concept_guides/big_model_inference.md",
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "multi",
+    "question": "For a Transformers v4.57.1 reader, explain why reducing retrieval context may affect both evidence coverage and KV-cache memory, while changing weight precision affects a different memory component.",
+    "evidence_docs": [
+      "tf457:cache_explanation",
+      "tf457:quantization/bitsandbytes"
+    ],
+    "expected_points": [
+      "Fewer supplied passages may remove needed evidence",
+      "Less context means fewer stored K/V token positions",
+      "Weight precision addresses model storage, not evidence selection"
+    ],
+    "expected_abstain": false,
+    "id": "dev-20",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/cache_explanation.md",
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/quantization/bitsandbytes.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "version",
+    "question": "In the Transformers v4.57.1 KV-cache comparison table, which of Dynamic, Static and Quantized caches support offloading and compilation? Do not substitute the v4.45.2 table.",
+    "evidence_docs": [
+      "tf457:kv_cache"
+    ],
+    "expected_points": [
+      "Dynamic offloading yes compilation no",
+      "Static both yes",
+      "Quantized both no in this snapshot"
+    ],
+    "expected_abstain": false,
+    "id": "dev-21",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "version",
+    "question": "In the Transformers v4.45.2 KV-cache guide, how does Sink Cache retain context, and can it be selected only by setting cache_implementation?",
+    "evidence_docs": [
+      "tf445:kv_cache"
+    ],
+    "expected_points": [
+      "Keeps initial sink tokens and a sliding window of recent tokens",
+      "Must initialize cache explicitly rather than select only via cache_implementation",
+      "Answer explicitly for old snapshot"
+    ],
+    "expected_abstain": false,
+    "id": "dev-22",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/53fad641cfdb5105e2470bcf3ef17ea8e25cc300/docs/source/en/kv_cache.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "version",
+    "question": "Does Transformers v4.57.1 KV-cache documentation give an unqualified promise that offloading speeds generation? Reconcile the trade-off rather than quoting old table latency labels.",
+    "evidence_docs": [
+      "tf457:kv_cache"
+    ],
+    "expected_points": [
+      "No speed promise",
+      "May slightly degrade throughput due to transfers while saving GPU memory",
+      "Use version-matched explanatory text"
+    ],
+    "expected_abstain": false,
+    "id": "dev-23",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "version",
+    "question": "What model support limitation does the Transformers v4.45.2 guide explicitly state for EncoderDecoderCache? Report that snapshot, not an assumed current restriction.",
+    "evidence_docs": [
+      "tf445:kv_cache"
+    ],
+    "expected_points": [
+      "Guide states only Whisper supported then, with more planned",
+      "Explicitly historical documentation claim; do not generalize to later releases"
+    ],
+    "expected_abstain": false,
+    "id": "dev-24",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/53fad641cfdb5105e2470bcf3ef17ea8e25cc300/docs/source/en/kv_cache.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "version",
+    "question": "The LabDesk archive mentions six retrieval actions and reports/legacy.json. Which values apply to the current corpus, and why?",
+    "evidence_docs": [
+      "labdesk:archive",
+      "labdesk:policy",
+      "labdesk:environment"
+    ],
+    "expected_points": [
+      "Current policy three actions and artifacts/report.json",
+      "Archive explicitly obsolete; environment identifies approved snapshot",
+      "Do not answer from stale remembered source"
+    ],
+    "expected_abstain": false,
+    "id": "dev-25",
+    "evidence_urls": [
+      "course://labdesk/archive",
+      "course://labdesk/policy",
+      "course://labdesk/environment"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "unknown",
+    "question": "What exact tokens-per-second will LabDesk achieve next Friday on its assigned Colab runtime?",
+    "evidence_docs": [
+      "labdesk:environment"
+    ],
+    "expected_points": [
+      "No measured throughput or future allocation recorded",
+      "Explicitly abstain from a numeric guarantee; benchmark actual hardware"
+    ],
+    "expected_abstain": true,
+    "id": "dev-26",
+    "evidence_urls": [
+      "course://labdesk/environment"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "unknown",
+    "question": "What is the private billing balance of the Google account used for the LabDesk pilot?",
+    "evidence_docs": [
+      "labdesk:environment"
+    ],
+    "expected_points": [
+      "Private account billing is absent",
+      "Explicit abstention, no invented balance"
+    ],
+    "expected_abstain": true,
+    "id": "dev-27",
+    "evidence_urls": [
+      "course://labdesk/environment"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "unknown",
+    "question": "What was the exact number of bytes of live KV state at the moment of LD-17 failure?",
+    "evidence_docs": [
+      "labdesk:incident"
+    ],
+    "expected_points": [
+      "No dimensions or allocator statistics in record",
+      "Explicitly cannot determine exact bytes"
+    ],
+    "expected_abstain": true,
+    "id": "dev-28",
+    "evidence_urls": [
+      "course://labdesk/incident"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "unknown",
+    "question": "By exactly what percentage will clearing unused allocator blocks after every generated token speed up LD-17?",
+    "evidence_docs": [
+      "labdesk:incident"
+    ],
+    "expected_points": [
+      "No reproducible timing comparison exists",
+      "Do not invent a percentage; the proposed action is not evidence of speedup"
+    ],
+    "expected_abstain": true,
+    "id": "dev-29",
+    "evidence_urls": [
+      "course://labdesk/incident"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "unknown",
+    "question": "Which student is guaranteed to receive a T4 for the full duration of the next LabDesk session?",
+    "evidence_docs": [
+      "labdesk:environment"
+    ],
+    "expected_points": [
+      "No personal allocation guarantee in record",
+      "Explicitly abstain"
+    ],
+    "expected_abstain": true,
+    "id": "dev-30",
+    "evidence_urls": [
+      "course://labdesk/environment"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  }
+]

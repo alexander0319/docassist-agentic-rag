@@ -1,0 +1,45 @@
+results/pilot_v2_short
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797778404.681817    4983 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]
+Loading checkpoint shards:  33%|███▎      | 1/3 [00:16<00:33, 16.84s/it]
+Loading checkpoint shards:  67%|██████▋   | 2/3 [00:33<00:16, 16.62s/it]
+Loading checkpoint shards: 100%|██████████| 3/3 [00:33<00:00,  9.19s/it]
+Loading checkpoint shards: 100%|██████████| 3/3 [00:33<00:00, 11.22s/it]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.1. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+dev-20 0 finished 4.59 seconds
+dev-15 0 finished 5.27 seconds
+dev-11 0 finished 4.33 seconds
+dev-27 0 finished 3.43 seconds
+dev-23 0 finished 4.98 seconds
+dev-07 0 finished 5.02 seconds
+dev-06 0 finished 5.16 seconds
+dev-13 0 finished 4.71 seconds
+dev-12 0 finished 4.27 seconds
+dev-16 0 finished 5.27 seconds
+dev-10 0 finished 4.12 seconds
+dev-26 0 finished 3.59 seconds
+dev-30 0 finished 3.95 seconds
+dev-22 0 finished 3.76 seconds
+dev-17 0 finished 4.74 seconds
+dev-28 0 finished 4.52 seconds
+dev-02 0 finished 5.36 seconds
+dev-14 0 finished 3.12 seconds
+dev-19 0 finished 4.58 seconds
+dev-03 0 finished 4.59 seconds
+dev-18 0 finished 5.61 seconds
+dev-29 0 finished 4.17 seconds
+dev-05 0 finished 4.14 seconds
+dev-25 0 finished 4.51 seconds
+dev-08 0 finished 4.79 seconds
+dev-09 0 finished 4.92 seconds
+dev-24 0 finished 4.48 seconds
+dev-01 0 finished 4.65 seconds
+dev-04 0 finished 3.87 seconds
+dev-21 0 finished 4.77 seconds
+{'attempts': 30, 'finished': 30, 'median_attempt_seconds': 4.587958282999921, 'quality': 'No automatic semantic grade. Fill quality_review.csv; failed attempts count as zero.'}

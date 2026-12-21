@@ -1,0 +1,6 @@
+Collecting bitsandbytes==0.48.1
+  Downloading bitsandbytes-0.48.1-py3-none-manylinux_2_24_x86_64.whl.metadata (10 kB)
+Downloading bitsandbytes-0.48.1-py3-none-manylinux_2_24_x86_64.whl (60.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.1/60.1 MB 59.1 MB/s  0:00:01
+Installing collected packages: bitsandbytes
+Successfully installed bitsandbytes-0.48.1

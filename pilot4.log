@@ -1,0 +1,30 @@
+results/pilot4_compact
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]
+Loading checkpoint shards:  33%|███▎      | 1/3 [00:16<00:33, 16.75s/it]
+Loading checkpoint shards:  67%|██████▋   | 2/3 [00:33<00:16, 16.67s/it]
+Loading checkpoint shards: 100%|██████████| 3/3 [00:33<00:00,  9.24s/it]
+Loading checkpoint shards: 100%|██████████| 3/3 [00:33<00:00, 11.25s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+dev-09 0 finished 3.14 seconds
+dev-16 0 finished 3.93 seconds
+dev-25 0 finished 4.14 seconds
+dev-26 0 finished 2.81 seconds
+dev-07 0 finished 3.91 seconds
+dev-22 0 finished 3.11 seconds
+dev-01 0 finished 4.47 seconds
+dev-02 0 finished 3.19 seconds
+{'attempts': 8, 'finished': 8, 'median_attempt_seconds': 3.5461165219999202, 'quality': 'No automatic semantic grade. Fill quality_review.csv; failed attempts count as zero.'}
+results/pilot4_deep
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.1. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+dev-09 0 finished 7.84 seconds
+dev-16 0 finished 9.33 seconds
+dev-25 0 finished 7.78 seconds
+dev-26 0 finished 4.37 seconds
+dev-07 0 finished 9.36 seconds
+dev-22 0 finished 8.0 seconds
+dev-01 0 finished 7.95 seconds
+dev-02 0 finished 8.4 seconds
+{'attempts': 8, 'finished': 8, 'median_attempt_seconds': 7.975848008500634, 'quality': 'No automatic semantic grade. Fill quality_review.csv; failed attempts count as zero.'}

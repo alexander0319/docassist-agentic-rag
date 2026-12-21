@@ -1,0 +1,113 @@
+[
+  {
+    "category": "single",
+    "question": "In Transformers v4.57.1, what does a KV cache store, and which work does it avoid during autoregressive inference?",
+    "evidence_docs": [
+      "tf457:cache_explanation"
+    ],
+    "expected_points": [
+      "Past per-layer key/value tensors",
+      "Reuses previous tokens instead of recomputing their K/V; new token still requires computation"
+    ],
+    "expected_abstain": false,
+    "id": "dev-01",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/cache_explanation.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "single",
+    "question": "In Transformers v4.57.1, when could KV-cache offloading help, and why is lower latency not guaranteed?",
+    "evidence_docs": [
+      "tf457:kv_cache"
+    ],
+    "expected_points": [
+      "Moves most layer caches to CPU, keeps current layer on GPU",
+      "Can avoid GPU OOM",
+      "Transfers can lower throughput; benchmark rather than assume speedup"
+    ],
+    "expected_abstain": false,
+    "id": "dev-03",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "multi",
+    "question": "Using Transformers v4.57.1, distinguish 4-bit weight quantization from KV-cache quantization. Can enabling one be assumed to enable the other?",
+    "evidence_docs": [
+      "tf457:quantization/bitsandbytes",
+      "tf457:kv_cache"
+    ],
+    "expected_points": [
+      "Weight quantization changes stored model weights/linear layers",
+      "KV quantization changes runtime attention state",
+      "Separate configurations; no automatic equivalence"
+    ],
+    "expected_abstain": false,
+    "id": "dev-09",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/quantization/bitsandbytes.md",
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "multi",
+    "question": "For the current fictional LabDesk corpus, give the retrieval-action limit, input-token limit, report path and approved Transformers version.",
+    "evidence_docs": [
+      "labdesk:policy",
+      "labdesk:environment"
+    ],
+    "expected_points": [
+      "Three retrieval actions",
+      "4096 input tokens",
+      "artifacts/report.json",
+      "Transformers v4.57.1; policy/environment jointly authoritative"
+    ],
+    "expected_abstain": false,
+    "id": "dev-16",
+    "evidence_urls": [
+      "course://labdesk/policy",
+      "course://labdesk/environment"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "version",
+    "question": "In the Transformers v4.57.1 KV-cache comparison table, which of Dynamic, Static and Quantized caches support offloading and compilation? Do not substitute the v4.45.2 table.",
+    "evidence_docs": [
+      "tf457:kv_cache"
+    ],
+    "expected_points": [
+      "Dynamic offloading yes compilation no",
+      "Static both yes",
+      "Quantized both no in this snapshot"
+    ],
+    "expected_abstain": false,
+    "id": "dev-21",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  },
+  {
+    "category": "unknown",
+    "question": "What exact tokens-per-second will LabDesk achieve next Friday on its assigned Colab runtime?",
+    "evidence_docs": [
+      "labdesk:environment"
+    ],
+    "expected_points": [
+      "No measured throughput or future allocation recorded",
+      "Explicitly abstain from a numeric guarantee; benchmark actual hardware"
+    ],
+    "expected_abstain": true,
+    "id": "dev-26",
+    "evidence_urls": [
+      "course://labdesk/environment"
+    ],
+    "review_note": "Gold document list guides review; equivalent supported passages are acceptable. Check the actual cited chunk, not just its document."
+  }
+]

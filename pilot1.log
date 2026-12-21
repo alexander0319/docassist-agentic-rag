@@ -1,0 +1,17 @@
+results/pilot1_smalltest
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:14<00:14, 14.07s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:16<00:00,  7.27s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:16<00:00,  8.29s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+dev-09 0 finished 2.47 seconds
+dev-16 0 finished 2.68 seconds
+dev-25 0 finished 4.08 seconds
+dev-26 0 finished 2.15 seconds
+dev-07 0 finished 2.43 seconds
+dev-22 0 finished 6.54 seconds
+dev-01 0 finished 2.42 seconds
+dev-02 0 finished 3.24 seconds
+{'attempts': 8, 'finished': 8, 'median_attempt_seconds': 2.5755741379998653, 'quality': 'No automatic semantic grade. Fill quality_review.csv; failed attempts count as zero.'}

@@ -1,0 +1,43 @@
+results/pilot_v2_reference
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797777602.850385    1370 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]
+Loading checkpoint shards:  33%|███▎      | 1/3 [00:16<00:32, 16.48s/it]
+Loading checkpoint shards:  67%|██████▋   | 2/3 [00:33<00:16, 16.76s/it]
+Loading checkpoint shards: 100%|██████████| 3/3 [00:33<00:00,  9.28s/it]
+Loading checkpoint shards: 100%|██████████| 3/3 [00:33<00:00, 11.27s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+dev-20 0 finished 5.41 seconds
+dev-15 0 finished 4.62 seconds
+dev-11 0 budget_exhausted 14.42 seconds
+dev-27 0 budget_exhausted 6.51 seconds
+dev-23 0 finished 4.25 seconds
+dev-07 0 finished 4.57 seconds
+dev-06 0 finished 5.54 seconds
+dev-13 0 finished 4.54 seconds
+dev-12 0 finished 5.64 seconds
+dev-16 0 finished 4.54 seconds
+dev-10 0 finished 4.37 seconds
+dev-26 0 finished 6.98 seconds
+dev-30 0 finished 7.06 seconds
+dev-22 0 budget_exhausted 12.93 seconds
+dev-17 0 finished 6.4 seconds
+dev-28 0 budget_exhausted 10.11 seconds
+dev-02 0 finished 5.13 seconds
+dev-14 0 finished 5.52 seconds
+dev-19 0 finished 5.44 seconds
+dev-03 0 finished 4.99 seconds
+dev-18 0 finished 5.18 seconds
+dev-29 0 budget_exhausted 6.83 seconds
+dev-05 0 finished 5.04 seconds
+dev-25 0 finished 4.43 seconds
+dev-08 0 finished 4.8 seconds
+dev-09 0 finished 6.18 seconds
+dev-24 0 budget_exhausted 10.13 seconds
+dev-01 0 finished 4.78 seconds
+dev-04 0 finished 4.78 seconds
+dev-21 0 finished 5.28 seconds
+{'attempts': 30, 'finished': 24, 'median_attempt_seconds': 5.346739219500023, 'quality': 'No automatic semantic grade. Fill quality_review.csv; failed attempts count as zero.'}

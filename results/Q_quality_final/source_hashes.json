@@ -1,0 +1,14 @@
+{
+  "docassist/contracts.py": "eee10a8a3ad2136551688c7b50cefd9b7fc903fc9cf1faa1c3f6c6886dd109f1",
+  "docassist/__init__.py": "1780d9844725427acc00a8aed65e127b4d03e5a8a8f03450ab655189bc27621d",
+  "docassist/runner.py": "4a3f46072f33dac0386dae4c17331a7c6e6685da45a5d0d5a41ffdd71150317d",
+  "docassist/retrieval.py": "f3b744c1699f9c8465810f0954455e9615aa573471513323f7a54aa4b6b5ab82",
+  "docassist/backends.py": "aac0d4f4ac7d06cc817c76907ef463cf9e600a381a9b0947361d3548a1861d84",
+  "docassist/benchmark.py": "e51837b16c266b0afdfcf02b40ac63e92b20844c75adabc57e1fd39ce266b06e",
+  "docassist/cli.py": "011da18a7119639404aa15123a417a6716bbe8677f282e9260c457703824d851",
+  "student_solution.py": "0b069cceb7a742bc788cd038bbfe3fc3074d952e811d7e6e4393e66b449c79e1",
+  "series.py": "1351354a40822ef65faf411859593b93a60bb9484905c99ff0da06e8e70c7052",
+  "configs/quality_final.json": "8f8ad97384629c47345f39d93b429cd181e376d0e768d863f6453b54a808ee74",
+  "data/corpus_v1.json": "1d02552fcd56ff517f3d3b413097e7419760b6ff1f0ef420665e159ba219532d",
+  "data/dev_questions.json": "847b2df93ffc52c6607cdca575c5abbd16dda20d1a8620d70d0638bd37e6f27c"
+}

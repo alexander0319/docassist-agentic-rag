@@ -1,0 +1,17 @@
+[
+  {
+    "id": "update-01",
+    "question": "For current LabDesk, what are the action limit, report path, input limit and approved Transformers version?",
+    "evidence_docs": [
+      "labdesk:policy",
+      "labdesk:environment"
+    ],
+    "expected_points": [
+      "Two actions",
+      "artifacts/updated_report.json",
+      "4096 tokens",
+      "Transformers v4.57.1"
+    ],
+    "expected_abstain": false
+  }
+]

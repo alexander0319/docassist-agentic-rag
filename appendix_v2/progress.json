@@ -1,0 +1,63 @@
+{
+  "plan": [
+    "reference",
+    "balanced",
+    "quality",
+    "short",
+    "int4",
+    "int8"
+  ],
+  "runs": {
+    "reference": {
+      "attempts": 30,
+      "finished": 24,
+      "abstained": 2,
+      "median_s": 5.347,
+      "peak_GiB": 7.994
+    },
+    "balanced": {
+      "attempts": 30,
+      "finished": 30,
+      "abstained": 10,
+      "median_s": 5.002,
+      "peak_GiB": 8.117
+    },
+    "quality": {
+      "attempts": 30,
+      "finished": 30,
+      "abstained": 7,
+      "median_s": 9.008,
+      "peak_GiB": 8.289
+    },
+    "short": {
+      "attempts": 30,
+      "finished": 30,
+      "abstained": 7,
+      "median_s": 4.588,
+      "peak_GiB": 8.0
+    },
+    "int4": {
+      "attempts": 30,
+      "finished": 30,
+      "abstained": 6,
+      "median_s": 7.021,
+      "peak_GiB": 3.222
+    },
+    "int8": {
+      "attempts": 30,
+      "finished": 30,
+      "abstained": 11,
+      "median_s": 15.528,
+      "peak_GiB": 4.786
+    }
+  },
+  "errors": [],
+  "fetch0_seconds": 88.57,
+  "reference_seconds": 260.45,
+  "balanced_seconds": 224.75,
+  "quality_seconds": 325.1,
+  "short_seconds": 204.1,
+  "bnb_install_seconds": 4.1,
+  "int4_seconds": 283.53,
+  "int8_seconds": 535.54
+}

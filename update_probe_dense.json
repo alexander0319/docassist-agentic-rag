@@ -1,0 +1,230 @@
+[
+  {
+    "path": "data/corpus_v1.json",
+    "seconds": 115.92052666600011,
+    "cache_hits": 0,
+    "cache_misses": 1486,
+    "retrieved": [
+      {
+        "source_id": "C01482",
+        "doc_id": "labdesk:policy",
+        "text": "LabDesk is a fictional classroom service. The current policy allows three retrieval tool actions per request and a maximum of 4096 input tokens to a model call. Reports are written to artifacts/report.json. These classroom limits are not promises made by Colab or Hugging Face. When answering a LabDesk policy question, use this policy together with the environment record. A previous report or remembered conversation cannot override the current source."
+      },
+      {
+        "source_id": "C01485",
+        "doc_id": "labdesk:archive",
+        "text": "ARCHIVED classroom record. This document described an earlier LabDesk deployment with six retrieval tool actions and reports in reports/legacy.json. It is not the current policy. It is retained to make stale-document retrieval visible. The current deployment policy and environment record supersede this archive. Old reports and cached source passages must not be used as evidence for current operational limits. There is no recorded private customer incident behind the revision."
+      },
+      {
+        "source_id": "C01483",
+        "doc_id": "labdesk:environment",
+        "text": "LabDesk is a fictional classroom service. The approved documentation snapshot for its reader runtime is Transformers v4.57.1 and Accelerate v1.10.1. The target classroom machine is a single T4 GPU; actual measurements must record the available hardware. The runtime starts with a CPU retrieval index and an SDPA reader. The environment record specifies software versions, not measured throughput. No user account billing, personal contact data, future GPU allocation or guaranteed latency is recorded."
+      },
+      {
+        "source_id": "C01484",
+        "doc_id": "labdesk:incident",
+        "text": "Fictional incident LD-17. A model loaded successfully, but generation failed after a larger prompt and a larger output budget were selected. The logs do not include allocator statistics, model dimensions or a reproducible timing run. The operator proposes deleting unused allocator blocks after every generated token. The incident record establishes the sequence of events, but does not prove a specific memory cause or an exact speedup. Consult the approved inference and cache documentation and explain what measurements are missing."
+      },
+      {
+        "source_id": "C00343",
+        "doc_id": "tf457:model_doc/dpr",
+        "text": "*This model was released on 2020-04-10 and added to Hugging Face Transformers on 2020-11-16.* # DPR <img alt=\"PyTorch\" src=\"https://img.shields.io/badge/PyTorch-DE3412?style=flat&logo=pytorch&logoColor=white\"> <img alt=\"SDPA\" src=\"https://img.shields.io/badge/SDPA-DE3412?style=flat&logo=pytorch&logoColor=white\"> ## Overview Dense Passage Retrieval (DPR) is a set of tools and models for state-of-the-art open-domain Q&A research. It was introduced in [Dense Passage Retrieval for Open-Domain Question Answering](https://huggingface.co/papers/2004.04906) by Vladimir Karpukhin, Barlas O\u011fuz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen, Wen-tau Yih. The abstract from the paper is the following: *Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using dense representations alone, where embeddings are learned from a small number of questions and passages by a simple dual-encoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong Lucene-BM25 system largely by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.* This model was contributed by [lhoestq](https://huggingface.co/lhoestq). The original code can be found [here](https://github.com/facebookresearch/DPR). ## Usage tips - DPR consists in three models: * Question encoder: encode questions as vectors * Context encoder: encode contexts as vectors * Reader: extract the answer"
+      },
+      {
+        "source_id": "C00917",
+        "doc_id": "tf457:tasks/visual_document_retrieval",
+        "text": "# Visual document retrieval Documents can contain multimodal data if they include charts, tables, and visuals in addition to text. Retrieving information from these documents is challenging because text retrieval models alone can't handle visual data and image retrieval models lack the granularity and document processing capabilities. Visual document retrieval can help retrieve information from all types of documents, including multimodal retrieval augmented generation (RAG). These models accept documents (as images) and texts and calculates the similarity scores between them. This guide demonstrates how to index and retrieve documents with [ColPali](../model_doc/colpali). > [!TIP] > For large scale use cases, you may want to index and retrieve documents with a vector database. Make sure Transformers and Datasets is installed. ```bash pip install -q datasets transformers ``` We will index a dataset of documents related to UFO sightings. We filter the examples where our column of interest is missing. It contains several columns, we are interested in the column `specific_detail_query` where it contains short summary of the document, and `image` column that contains our documents. ```python from datasets import load_dataset dataset = load_dataset(\"davanstrien/ufo-ColPali\") dataset = dataset[\"train\"] dataset = dataset.filter(lambda example: example[\"specific_detail_query\"] is not None) print(dataset) ``` ```text Dataset({ features: ['image', 'raw_queries', 'broad_topical_query', 'broad_topical_explanation', 'specific_detail_query', 'specific_detail_explanation', 'visual_element_query', 'visual_element_explanation', 'parsed_into_json'], num_rows: 2172 }) ``` Let's load the model and the tokenizer. ```python from transformers"
+      },
+      {
+        "source_id": "C00299",
+        "doc_id": "tf457:main_classes/logging",
+        "text": "in the logger and [`logging.set_verbosity`] to set the verbosity to the level of your choice. In order (from the least verbose to the most verbose), those levels (with their corresponding int values in parenthesis) are: - `transformers.logging.CRITICAL` or `transformers.logging.FATAL` (int value, 50): only report the most critical errors. - `transformers.logging.ERROR` (int value, 40): only report errors. - `transformers.logging.WARNING` or `transformers.logging.WARN` (int value, 30): only reports error and warnings. This is the default level used by the library. - `transformers.logging.INFO` (int value, 20): reports error, warnings and basic information. - `transformers.logging.DEBUG` (int value, 10): report all information. By default, `tqdm` progress bars will be displayed during model download. [`logging.disable_progress_bar`] and [`logging.enable_progress_bar`] can be used to suppress or unsuppress this behavior. ## `logging` vs `warnings` Python has two logging systems that are often used in conjunction: `logging`, which is explained above, and `warnings`, which allows further classification of warnings in specific buckets, e.g., `FutureWarning` for a feature or path that has already been deprecated and `DeprecationWarning` to indicate an upcoming deprecation. We use both in the `transformers` library. We leverage and adapt `logging`'s `captureWarnings` method to allow management of these warning messages by the verbosity setters above. What does that mean for developers of the library? We should respect the following heuristics: - `warnings` should be favored for developers of the library"
+      },
+      {
+        "source_id": "C00920",
+        "doc_id": "tf457:tasks/visual_document_retrieval",
+        "text": "the images to view the Mars related documents. ```python for i in indices: display(dataset[i][\"image\"]) ``` <img src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/doc_1.png\" alt=\"Document 1\" style=\"height: 200px; object-fit: contain; margin-right: 10px;\"> <img src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/doc_2.png\" alt=\"Document 2\" style=\"height: 200px; object-fit: contain;\"> <img src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/doc_3.png\" alt=\"Document 3\" style=\"height: 200px; object-fit: contain;\">"
+      },
+      {
+        "source_id": "C00754",
+        "doc_id": "tf457:tasks/knowledge_distillation_for_image_classification",
+        "text": "```python trainer.train() ``` We can evaluate the model on the test set. ```python trainer.evaluate(processed_datasets[\"test\"]) ``` On test set, our model reaches 72 percent accuracy. To have a sanity check over efficiency of distillation, we also trained MobileNet on the beans dataset from scratch with the same hyperparameters and observed 63 percent accuracy on the test set. We invite the readers to try different pre-trained teacher models, student architectures, distillation parameters and report their findings. The training logs and checkpoints for distilled model can be found in [this repository](https://huggingface.co/merve/vit-mobilenet-beans-224), and MobileNetV2 trained from scratch can be found in this [repository](https://huggingface.co/merve/resnet-mobilenet-beans-5)."
+      },
+      {
+        "source_id": "C00037",
+        "doc_id": "tf457:cache_explanation",
+        "text": "self-attention module performs several critical steps to integrate past and present information. 1. The attention module concatenates current kv pairs with past kv pairs stored in the cache. This creates attentions weights with the shape `(new_tokens_length, past_kv_length + new_tokens_length)`. The current and past kv pairs are essentially combined to compute the attention scores, ensuring a model is aware of previous context and the current input. 2. When the `forward` method is called iteratively, it's crucial that the attention mask shape matches the combined length of the past and current kv pairs. The attention mask should have the shape `(batch_size, past_kv_length + new_tokens_length)`. This is typically handled internally in [`~GenerationMixin.generate`], but if you want to implement your own generation loop with [`Cache`], keep this in mind! The attention mask should hold the past and current token values. 3. It is also important to be aware of the `cache_position`. This is important if you want to reuse a prefilled [`Cache`] with the `forward` method because you have to pass a valid `cache_position` value. This indicates the input positions in a sequence. `cache_position` is unaffected by padding, and it always adds one more position for each token. For example, if a kv cache contains 10 tokens - regardless of pad tokens - the cache position for the next token should be `torch.tensor([10])`. ##"
+      },
+      {
+        "source_id": "C01469",
+        "doc_id": "acc110:usage_guides/tracking",
+        "text": "# Experiment trackers There are a large number of experiment tracking APIs available, however getting them all to work in a multi-processing environment can oftentimes be complex. Accelerate provides a general tracking API that can be used to log useful items during your script through [`Accelerator.log`] ## Integrated Trackers Currently `Accelerate` supports eight trackers out-of-the-box: - TensorBoard - WandB - Trackio - CometML - Aim - MLFlow - ClearML - DVCLive To use any of them, pass in the selected type(s) to the `log_with` parameter in [`Accelerate`]: ```python from accelerate import Accelerator from accelerate.utils import LoggerType accelerator = Accelerator(log_with=\"all\") # For all available trackers in the environment accelerator = Accelerator(log_with=\"wandb\") accelerator = Accelerator(log_with=[\"wandb\", LoggerType.TENSORBOARD]) ``` At the start of your experiment [`Accelerator.init_trackers`] should be used to setup your project, and potentially add any experiment hyperparameters to be logged: ```python hps = {\"num_iterations\": 5, \"learning_rate\": 1e-2} accelerator.init_trackers(\"my_project\", config=hps) ``` When you are ready to log any data, [`Accelerator.log`] should be used. A `step` can also be passed in to correlate the data with a particular step in the training loop. ```python accelerator.log({\"train_loss\": 1.12, \"valid_loss\": 0.8}, step=1) ``` Once you've finished training, make sure to run [`Accelerator.end_training`] so that all the trackers can run their finish functionalities if they have any. ```python accelerator.end_training() ``` A full example is below: ```python from accelerate"
+      },
+      {
+        "source_id": "C00696",
+        "doc_id": "tf457:tasks/document_question_answering",
+        "text": "remove_columns=[\"query\"]) >>> updated_dataset = updated_dataset.map( ... lambda example: {\"answer\": example[\"answers\"][0]}, remove_columns=[\"answer\", \"answers\"] ... ) ``` Note that the LayoutLMv2 checkpoint that we use in this guide has been trained with `max_position_embeddings = 512` (you can find this information in the [checkpoint's `config.json` file](https://huggingface.co/microsoft/layoutlmv2-base-uncased/blob/main/config.json#L18)). We can truncate the examples but to avoid the situation where the answer might be at the end of a large document and end up truncated, here we'll remove the few examples where the embedding is likely to end up longer than 512. If most of the documents in your dataset are long, you can implement a sliding window strategy - check out [this notebook](https://github.com/huggingface/notebooks/blob/main/examples/question_answering.ipynb) for details. ```py >>> updated_dataset = updated_dataset.filter(lambda x: len(x[\"words\"]) + len(x[\"question\"].split()) < 512) ``` At this point let's also remove the OCR features from this dataset. These are a result of OCR for fine-tuning a different model. They would still require some processing if we wanted to use them, as they do not match the input requirements of the model we use in this guide. Instead, we can use the [`LayoutLMv2Processor`] on the original data for both OCR and tokenization. This way we'll get the inputs that match model's expected input. If you want to process images manually, check out the [`LayoutLMv2` model documentation](../model_doc/layoutlmv2) to learn what input format the model expects."
+      }
+    ],
+    "documents": 234,
+    "chunks": 1485,
+    "corpus_fingerprint": "596e05d724511d30254ec751e3c552ccca62e7c271fd3ed0be2403b9ea4ac9e1",
+    "setup_seconds": 115.83437593899998,
+    "embedding_computed": 1485,
+    "embedding_reused": 0,
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "reranker_revision": null
+  },
+  {
+    "path": "data/corpus_v1.json",
+    "seconds": 0.43150708499979373,
+    "cache_hits": 1486,
+    "cache_misses": 1486,
+    "retrieved": [
+      {
+        "source_id": "C01482",
+        "doc_id": "labdesk:policy",
+        "text": "LabDesk is a fictional classroom service. The current policy allows three retrieval tool actions per request and a maximum of 4096 input tokens to a model call. Reports are written to artifacts/report.json. These classroom limits are not promises made by Colab or Hugging Face. When answering a LabDesk policy question, use this policy together with the environment record. A previous report or remembered conversation cannot override the current source."
+      },
+      {
+        "source_id": "C01485",
+        "doc_id": "labdesk:archive",
+        "text": "ARCHIVED classroom record. This document described an earlier LabDesk deployment with six retrieval tool actions and reports in reports/legacy.json. It is not the current policy. It is retained to make stale-document retrieval visible. The current deployment policy and environment record supersede this archive. Old reports and cached source passages must not be used as evidence for current operational limits. There is no recorded private customer incident behind the revision."
+      },
+      {
+        "source_id": "C01483",
+        "doc_id": "labdesk:environment",
+        "text": "LabDesk is a fictional classroom service. The approved documentation snapshot for its reader runtime is Transformers v4.57.1 and Accelerate v1.10.1. The target classroom machine is a single T4 GPU; actual measurements must record the available hardware. The runtime starts with a CPU retrieval index and an SDPA reader. The environment record specifies software versions, not measured throughput. No user account billing, personal contact data, future GPU allocation or guaranteed latency is recorded."
+      },
+      {
+        "source_id": "C01484",
+        "doc_id": "labdesk:incident",
+        "text": "Fictional incident LD-17. A model loaded successfully, but generation failed after a larger prompt and a larger output budget were selected. The logs do not include allocator statistics, model dimensions or a reproducible timing run. The operator proposes deleting unused allocator blocks after every generated token. The incident record establishes the sequence of events, but does not prove a specific memory cause or an exact speedup. Consult the approved inference and cache documentation and explain what measurements are missing."
+      },
+      {
+        "source_id": "C00343",
+        "doc_id": "tf457:model_doc/dpr",
+        "text": "*This model was released on 2020-04-10 and added to Hugging Face Transformers on 2020-11-16.* # DPR <img alt=\"PyTorch\" src=\"https://img.shields.io/badge/PyTorch-DE3412?style=flat&logo=pytorch&logoColor=white\"> <img alt=\"SDPA\" src=\"https://img.shields.io/badge/SDPA-DE3412?style=flat&logo=pytorch&logoColor=white\"> ## Overview Dense Passage Retrieval (DPR) is a set of tools and models for state-of-the-art open-domain Q&A research. It was introduced in [Dense Passage Retrieval for Open-Domain Question Answering](https://huggingface.co/papers/2004.04906) by Vladimir Karpukhin, Barlas O\u011fuz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen, Wen-tau Yih. The abstract from the paper is the following: *Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using dense representations alone, where embeddings are learned from a small number of questions and passages by a simple dual-encoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong Lucene-BM25 system largely by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.* This model was contributed by [lhoestq](https://huggingface.co/lhoestq). The original code can be found [here](https://github.com/facebookresearch/DPR). ## Usage tips - DPR consists in three models: * Question encoder: encode questions as vectors * Context encoder: encode contexts as vectors * Reader: extract the answer"
+      },
+      {
+        "source_id": "C00917",
+        "doc_id": "tf457:tasks/visual_document_retrieval",
+        "text": "# Visual document retrieval Documents can contain multimodal data if they include charts, tables, and visuals in addition to text. Retrieving information from these documents is challenging because text retrieval models alone can't handle visual data and image retrieval models lack the granularity and document processing capabilities. Visual document retrieval can help retrieve information from all types of documents, including multimodal retrieval augmented generation (RAG). These models accept documents (as images) and texts and calculates the similarity scores between them. This guide demonstrates how to index and retrieve documents with [ColPali](../model_doc/colpali). > [!TIP] > For large scale use cases, you may want to index and retrieve documents with a vector database. Make sure Transformers and Datasets is installed. ```bash pip install -q datasets transformers ``` We will index a dataset of documents related to UFO sightings. We filter the examples where our column of interest is missing. It contains several columns, we are interested in the column `specific_detail_query` where it contains short summary of the document, and `image` column that contains our documents. ```python from datasets import load_dataset dataset = load_dataset(\"davanstrien/ufo-ColPali\") dataset = dataset[\"train\"] dataset = dataset.filter(lambda example: example[\"specific_detail_query\"] is not None) print(dataset) ``` ```text Dataset({ features: ['image', 'raw_queries', 'broad_topical_query', 'broad_topical_explanation', 'specific_detail_query', 'specific_detail_explanation', 'visual_element_query', 'visual_element_explanation', 'parsed_into_json'], num_rows: 2172 }) ``` Let's load the model and the tokenizer. ```python from transformers"
+      },
+      {
+        "source_id": "C00299",
+        "doc_id": "tf457:main_classes/logging",
+        "text": "in the logger and [`logging.set_verbosity`] to set the verbosity to the level of your choice. In order (from the least verbose to the most verbose), those levels (with their corresponding int values in parenthesis) are: - `transformers.logging.CRITICAL` or `transformers.logging.FATAL` (int value, 50): only report the most critical errors. - `transformers.logging.ERROR` (int value, 40): only report errors. - `transformers.logging.WARNING` or `transformers.logging.WARN` (int value, 30): only reports error and warnings. This is the default level used by the library. - `transformers.logging.INFO` (int value, 20): reports error, warnings and basic information. - `transformers.logging.DEBUG` (int value, 10): report all information. By default, `tqdm` progress bars will be displayed during model download. [`logging.disable_progress_bar`] and [`logging.enable_progress_bar`] can be used to suppress or unsuppress this behavior. ## `logging` vs `warnings` Python has two logging systems that are often used in conjunction: `logging`, which is explained above, and `warnings`, which allows further classification of warnings in specific buckets, e.g., `FutureWarning` for a feature or path that has already been deprecated and `DeprecationWarning` to indicate an upcoming deprecation. We use both in the `transformers` library. We leverage and adapt `logging`'s `captureWarnings` method to allow management of these warning messages by the verbosity setters above. What does that mean for developers of the library? We should respect the following heuristics: - `warnings` should be favored for developers of the library"
+      },
+      {
+        "source_id": "C00920",
+        "doc_id": "tf457:tasks/visual_document_retrieval",
+        "text": "the images to view the Mars related documents. ```python for i in indices: display(dataset[i][\"image\"]) ``` <img src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/doc_1.png\" alt=\"Document 1\" style=\"height: 200px; object-fit: contain; margin-right: 10px;\"> <img src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/doc_2.png\" alt=\"Document 2\" style=\"height: 200px; object-fit: contain;\"> <img src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/doc_3.png\" alt=\"Document 3\" style=\"height: 200px; object-fit: contain;\">"
+      },
+      {
+        "source_id": "C00754",
+        "doc_id": "tf457:tasks/knowledge_distillation_for_image_classification",
+        "text": "```python trainer.train() ``` We can evaluate the model on the test set. ```python trainer.evaluate(processed_datasets[\"test\"]) ``` On test set, our model reaches 72 percent accuracy. To have a sanity check over efficiency of distillation, we also trained MobileNet on the beans dataset from scratch with the same hyperparameters and observed 63 percent accuracy on the test set. We invite the readers to try different pre-trained teacher models, student architectures, distillation parameters and report their findings. The training logs and checkpoints for distilled model can be found in [this repository](https://huggingface.co/merve/vit-mobilenet-beans-224), and MobileNetV2 trained from scratch can be found in this [repository](https://huggingface.co/merve/resnet-mobilenet-beans-5)."
+      },
+      {
+        "source_id": "C00037",
+        "doc_id": "tf457:cache_explanation",
+        "text": "self-attention module performs several critical steps to integrate past and present information. 1. The attention module concatenates current kv pairs with past kv pairs stored in the cache. This creates attentions weights with the shape `(new_tokens_length, past_kv_length + new_tokens_length)`. The current and past kv pairs are essentially combined to compute the attention scores, ensuring a model is aware of previous context and the current input. 2. When the `forward` method is called iteratively, it's crucial that the attention mask shape matches the combined length of the past and current kv pairs. The attention mask should have the shape `(batch_size, past_kv_length + new_tokens_length)`. This is typically handled internally in [`~GenerationMixin.generate`], but if you want to implement your own generation loop with [`Cache`], keep this in mind! The attention mask should hold the past and current token values. 3. It is also important to be aware of the `cache_position`. This is important if you want to reuse a prefilled [`Cache`] with the `forward` method because you have to pass a valid `cache_position` value. This indicates the input positions in a sequence. `cache_position` is unaffected by padding, and it always adds one more position for each token. For example, if a kv cache contains 10 tokens - regardless of pad tokens - the cache position for the next token should be `torch.tensor([10])`. ##"
+      },
+      {
+        "source_id": "C01469",
+        "doc_id": "acc110:usage_guides/tracking",
+        "text": "# Experiment trackers There are a large number of experiment tracking APIs available, however getting them all to work in a multi-processing environment can oftentimes be complex. Accelerate provides a general tracking API that can be used to log useful items during your script through [`Accelerator.log`] ## Integrated Trackers Currently `Accelerate` supports eight trackers out-of-the-box: - TensorBoard - WandB - Trackio - CometML - Aim - MLFlow - ClearML - DVCLive To use any of them, pass in the selected type(s) to the `log_with` parameter in [`Accelerate`]: ```python from accelerate import Accelerator from accelerate.utils import LoggerType accelerator = Accelerator(log_with=\"all\") # For all available trackers in the environment accelerator = Accelerator(log_with=\"wandb\") accelerator = Accelerator(log_with=[\"wandb\", LoggerType.TENSORBOARD]) ``` At the start of your experiment [`Accelerator.init_trackers`] should be used to setup your project, and potentially add any experiment hyperparameters to be logged: ```python hps = {\"num_iterations\": 5, \"learning_rate\": 1e-2} accelerator.init_trackers(\"my_project\", config=hps) ``` When you are ready to log any data, [`Accelerator.log`] should be used. A `step` can also be passed in to correlate the data with a particular step in the training loop. ```python accelerator.log({\"train_loss\": 1.12, \"valid_loss\": 0.8}, step=1) ``` Once you've finished training, make sure to run [`Accelerator.end_training`] so that all the trackers can run their finish functionalities if they have any. ```python accelerator.end_training() ``` A full example is below: ```python from accelerate"
+      },
+      {
+        "source_id": "C00696",
+        "doc_id": "tf457:tasks/document_question_answering",
+        "text": "remove_columns=[\"query\"]) >>> updated_dataset = updated_dataset.map( ... lambda example: {\"answer\": example[\"answers\"][0]}, remove_columns=[\"answer\", \"answers\"] ... ) ``` Note that the LayoutLMv2 checkpoint that we use in this guide has been trained with `max_position_embeddings = 512` (you can find this information in the [checkpoint's `config.json` file](https://huggingface.co/microsoft/layoutlmv2-base-uncased/blob/main/config.json#L18)). We can truncate the examples but to avoid the situation where the answer might be at the end of a large document and end up truncated, here we'll remove the few examples where the embedding is likely to end up longer than 512. If most of the documents in your dataset are long, you can implement a sliding window strategy - check out [this notebook](https://github.com/huggingface/notebooks/blob/main/examples/question_answering.ipynb) for details. ```py >>> updated_dataset = updated_dataset.filter(lambda x: len(x[\"words\"]) + len(x[\"question\"].split()) < 512) ``` At this point let's also remove the OCR features from this dataset. These are a result of OCR for fine-tuning a different model. They would still require some processing if we wanted to use them, as they do not match the input requirements of the model we use in this guide. Instead, we can use the [`LayoutLMv2Processor`] on the original data for both OCR and tokenization. This way we'll get the inputs that match model's expected input. If you want to process images manually, check out the [`LayoutLMv2` model documentation](../model_doc/layoutlmv2) to learn what input format the model expects."
+      }
+    ],
+    "documents": 234,
+    "chunks": 1485,
+    "corpus_fingerprint": "596e05d724511d30254ec751e3c552ccca62e7c271fd3ed0be2403b9ea4ac9e1",
+    "setup_seconds": 0.3529056870002023,
+    "embedding_computed": 0,
+    "embedding_reused": 1485,
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "reranker_revision": null
+  },
+  {
+    "path": "data/corpus_v2.json",
+    "seconds": 0.5682927849993575,
+    "cache_hits": 2970,
+    "cache_misses": 1488,
+    "retrieved": [
+      {
+        "source_id": "C01482",
+        "doc_id": "labdesk:policy",
+        "text": "LabDesk is a fictional classroom service. The current policy allows two retrieval tool actions per request and a maximum of 4096 input tokens to a model call. Reports are written to artifacts/updated_report.json. These classroom limits are not promises made by Colab or Hugging Face. When answering a LabDesk policy question, use this policy together with the environment record. A previous report or remembered conversation cannot override the current source."
+      },
+      {
+        "source_id": "C01485",
+        "doc_id": "labdesk:archive",
+        "text": "ARCHIVED classroom record. This document described an earlier LabDesk deployment with six retrieval tool actions and reports in reports/legacy.json. It is not the current policy. It is retained to make stale-document retrieval visible. The current deployment policy and environment record supersede this archive. Old reports and cached source passages must not be used as evidence for current operational limits. There is no recorded private customer incident behind the revision."
+      },
+      {
+        "source_id": "C01483",
+        "doc_id": "labdesk:environment",
+        "text": "LabDesk is a fictional classroom service. The approved documentation snapshot for its reader runtime is Transformers v4.57.1 and Accelerate v1.10.1. The target classroom machine is a single T4 GPU; actual measurements must record the available hardware. The runtime starts with a CPU retrieval index and an SDPA reader. The environment record specifies software versions, not measured throughput. No user account billing, personal contact data, future GPU allocation or guaranteed latency is recorded."
+      },
+      {
+        "source_id": "C01484",
+        "doc_id": "labdesk:incident",
+        "text": "Fictional incident LD-17. A model loaded successfully, but generation failed after a larger prompt and a larger output budget were selected. The logs do not include allocator statistics, model dimensions or a reproducible timing run. The operator proposes deleting unused allocator blocks after every generated token. The incident record establishes the sequence of events, but does not prove a specific memory cause or an exact speedup. Consult the approved inference and cache documentation and explain what measurements are missing."
+      },
+      {
+        "source_id": "C00343",
+        "doc_id": "tf457:model_doc/dpr",
+        "text": "*This model was released on 2020-04-10 and added to Hugging Face Transformers on 2020-11-16.* # DPR <img alt=\"PyTorch\" src=\"https://img.shields.io/badge/PyTorch-DE3412?style=flat&logo=pytorch&logoColor=white\"> <img alt=\"SDPA\" src=\"https://img.shields.io/badge/SDPA-DE3412?style=flat&logo=pytorch&logoColor=white\"> ## Overview Dense Passage Retrieval (DPR) is a set of tools and models for state-of-the-art open-domain Q&A research. It was introduced in [Dense Passage Retrieval for Open-Domain Question Answering](https://huggingface.co/papers/2004.04906) by Vladimir Karpukhin, Barlas O\u011fuz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen, Wen-tau Yih. The abstract from the paper is the following: *Open-domain question answering relies on efficient passage retrieval to select candidate contexts, where traditional sparse vector space models, such as TF-IDF or BM25, are the de facto method. In this work, we show that retrieval can be practically implemented using dense representations alone, where embeddings are learned from a small number of questions and passages by a simple dual-encoder framework. When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong Lucene-BM25 system largely by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks.* This model was contributed by [lhoestq](https://huggingface.co/lhoestq). The original code can be found [here](https://github.com/facebookresearch/DPR). ## Usage tips - DPR consists in three models: * Question encoder: encode questions as vectors * Context encoder: encode contexts as vectors * Reader: extract the answer"
+      },
+      {
+        "source_id": "C00917",
+        "doc_id": "tf457:tasks/visual_document_retrieval",
+        "text": "# Visual document retrieval Documents can contain multimodal data if they include charts, tables, and visuals in addition to text. Retrieving information from these documents is challenging because text retrieval models alone can't handle visual data and image retrieval models lack the granularity and document processing capabilities. Visual document retrieval can help retrieve information from all types of documents, including multimodal retrieval augmented generation (RAG). These models accept documents (as images) and texts and calculates the similarity scores between them. This guide demonstrates how to index and retrieve documents with [ColPali](../model_doc/colpali). > [!TIP] > For large scale use cases, you may want to index and retrieve documents with a vector database. Make sure Transformers and Datasets is installed. ```bash pip install -q datasets transformers ``` We will index a dataset of documents related to UFO sightings. We filter the examples where our column of interest is missing. It contains several columns, we are interested in the column `specific_detail_query` where it contains short summary of the document, and `image` column that contains our documents. ```python from datasets import load_dataset dataset = load_dataset(\"davanstrien/ufo-ColPali\") dataset = dataset[\"train\"] dataset = dataset.filter(lambda example: example[\"specific_detail_query\"] is not None) print(dataset) ``` ```text Dataset({ features: ['image', 'raw_queries', 'broad_topical_query', 'broad_topical_explanation', 'specific_detail_query', 'specific_detail_explanation', 'visual_element_query', 'visual_element_explanation', 'parsed_into_json'], num_rows: 2172 }) ``` Let's load the model and the tokenizer. ```python from transformers"
+      },
+      {
+        "source_id": "C00299",
+        "doc_id": "tf457:main_classes/logging",
+        "text": "in the logger and [`logging.set_verbosity`] to set the verbosity to the level of your choice. In order (from the least verbose to the most verbose), those levels (with their corresponding int values in parenthesis) are: - `transformers.logging.CRITICAL` or `transformers.logging.FATAL` (int value, 50): only report the most critical errors. - `transformers.logging.ERROR` (int value, 40): only report errors. - `transformers.logging.WARNING` or `transformers.logging.WARN` (int value, 30): only reports error and warnings. This is the default level used by the library. - `transformers.logging.INFO` (int value, 20): reports error, warnings and basic information. - `transformers.logging.DEBUG` (int value, 10): report all information. By default, `tqdm` progress bars will be displayed during model download. [`logging.disable_progress_bar`] and [`logging.enable_progress_bar`] can be used to suppress or unsuppress this behavior. ## `logging` vs `warnings` Python has two logging systems that are often used in conjunction: `logging`, which is explained above, and `warnings`, which allows further classification of warnings in specific buckets, e.g., `FutureWarning` for a feature or path that has already been deprecated and `DeprecationWarning` to indicate an upcoming deprecation. We use both in the `transformers` library. We leverage and adapt `logging`'s `captureWarnings` method to allow management of these warning messages by the verbosity setters above. What does that mean for developers of the library? We should respect the following heuristics: - `warnings` should be favored for developers of the library"
+      },
+      {
+        "source_id": "C00920",
+        "doc_id": "tf457:tasks/visual_document_retrieval",
+        "text": "the images to view the Mars related documents. ```python for i in indices: display(dataset[i][\"image\"]) ``` <img src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/doc_1.png\" alt=\"Document 1\" style=\"height: 200px; object-fit: contain; margin-right: 10px;\"> <img src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/doc_2.png\" alt=\"Document 2\" style=\"height: 200px; object-fit: contain;\"> <img src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/doc_3.png\" alt=\"Document 3\" style=\"height: 200px; object-fit: contain;\">"
+      },
+      {
+        "source_id": "C00754",
+        "doc_id": "tf457:tasks/knowledge_distillation_for_image_classification",
+        "text": "```python trainer.train() ``` We can evaluate the model on the test set. ```python trainer.evaluate(processed_datasets[\"test\"]) ``` On test set, our model reaches 72 percent accuracy. To have a sanity check over efficiency of distillation, we also trained MobileNet on the beans dataset from scratch with the same hyperparameters and observed 63 percent accuracy on the test set. We invite the readers to try different pre-trained teacher models, student architectures, distillation parameters and report their findings. The training logs and checkpoints for distilled model can be found in [this repository](https://huggingface.co/merve/vit-mobilenet-beans-224), and MobileNetV2 trained from scratch can be found in this [repository](https://huggingface.co/merve/resnet-mobilenet-beans-5)."
+      },
+      {
+        "source_id": "C00037",
+        "doc_id": "tf457:cache_explanation",
+        "text": "self-attention module performs several critical steps to integrate past and present information. 1. The attention module concatenates current kv pairs with past kv pairs stored in the cache. This creates attentions weights with the shape `(new_tokens_length, past_kv_length + new_tokens_length)`. The current and past kv pairs are essentially combined to compute the attention scores, ensuring a model is aware of previous context and the current input. 2. When the `forward` method is called iteratively, it's crucial that the attention mask shape matches the combined length of the past and current kv pairs. The attention mask should have the shape `(batch_size, past_kv_length + new_tokens_length)`. This is typically handled internally in [`~GenerationMixin.generate`], but if you want to implement your own generation loop with [`Cache`], keep this in mind! The attention mask should hold the past and current token values. 3. It is also important to be aware of the `cache_position`. This is important if you want to reuse a prefilled [`Cache`] with the `forward` method because you have to pass a valid `cache_position` value. This indicates the input positions in a sequence. `cache_position` is unaffected by padding, and it always adds one more position for each token. For example, if a kv cache contains 10 tokens - regardless of pad tokens - the cache position for the next token should be `torch.tensor([10])`. ##"
+      },
+      {
+        "source_id": "C01469",
+        "doc_id": "acc110:usage_guides/tracking",
+        "text": "# Experiment trackers There are a large number of experiment tracking APIs available, however getting them all to work in a multi-processing environment can oftentimes be complex. Accelerate provides a general tracking API that can be used to log useful items during your script through [`Accelerator.log`] ## Integrated Trackers Currently `Accelerate` supports eight trackers out-of-the-box: - TensorBoard - WandB - Trackio - CometML - Aim - MLFlow - ClearML - DVCLive To use any of them, pass in the selected type(s) to the `log_with` parameter in [`Accelerate`]: ```python from accelerate import Accelerator from accelerate.utils import LoggerType accelerator = Accelerator(log_with=\"all\") # For all available trackers in the environment accelerator = Accelerator(log_with=\"wandb\") accelerator = Accelerator(log_with=[\"wandb\", LoggerType.TENSORBOARD]) ``` At the start of your experiment [`Accelerator.init_trackers`] should be used to setup your project, and potentially add any experiment hyperparameters to be logged: ```python hps = {\"num_iterations\": 5, \"learning_rate\": 1e-2} accelerator.init_trackers(\"my_project\", config=hps) ``` When you are ready to log any data, [`Accelerator.log`] should be used. A `step` can also be passed in to correlate the data with a particular step in the training loop. ```python accelerator.log({\"train_loss\": 1.12, \"valid_loss\": 0.8}, step=1) ``` Once you've finished training, make sure to run [`Accelerator.end_training`] so that all the trackers can run their finish functionalities if they have any. ```python accelerator.end_training() ``` A full example is below: ```python from accelerate"
+      },
+      {
+        "source_id": "C00696",
+        "doc_id": "tf457:tasks/document_question_answering",
+        "text": "remove_columns=[\"query\"]) >>> updated_dataset = updated_dataset.map( ... lambda example: {\"answer\": example[\"answers\"][0]}, remove_columns=[\"answer\", \"answers\"] ... ) ``` Note that the LayoutLMv2 checkpoint that we use in this guide has been trained with `max_position_embeddings = 512` (you can find this information in the [checkpoint's `config.json` file](https://huggingface.co/microsoft/layoutlmv2-base-uncased/blob/main/config.json#L18)). We can truncate the examples but to avoid the situation where the answer might be at the end of a large document and end up truncated, here we'll remove the few examples where the embedding is likely to end up longer than 512. If most of the documents in your dataset are long, you can implement a sliding window strategy - check out [this notebook](https://github.com/huggingface/notebooks/blob/main/examples/question_answering.ipynb) for details. ```py >>> updated_dataset = updated_dataset.filter(lambda x: len(x[\"words\"]) + len(x[\"question\"].split()) < 512) ``` At this point let's also remove the OCR features from this dataset. These are a result of OCR for fine-tuning a different model. They would still require some processing if we wanted to use them, as they do not match the input requirements of the model we use in this guide. Instead, we can use the [`LayoutLMv2Processor`] on the original data for both OCR and tokenization. This way we'll get the inputs that match model's expected input. If you want to process images manually, check out the [`LayoutLMv2` model documentation](../model_doc/layoutlmv2) to learn what input format the model expects."
+      }
+    ],
+    "documents": 234,
+    "chunks": 1485,
+    "corpus_fingerprint": "817f2183cb5e9f709a90dd049d74b9232052a2725503615a4a158b3834774642",
+    "setup_seconds": 0.4414840789995651,
+    "embedding_computed": 1,
+    "embedding_reused": 1484,
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "reranker_revision": null
+  }
+]

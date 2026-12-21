@@ -1,0 +1,23 @@
+[
+  {
+    "repo": "huggingface/transformers",
+    "tag": "v4.57.1",
+    "commit": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+    "archive_sha256": "f0febe3ca91b172f139826d0f288a3e825eed51c47a868d909353a4c7d98f43e",
+    "selected_documents": 164
+  },
+  {
+    "repo": "huggingface/transformers",
+    "tag": "v4.45.2",
+    "commit": "53fad641cfdb5105e2470bcf3ef17ea8e25cc300",
+    "archive_sha256": "1e2de3d3fd8ac5751d821eb720001d1a6092b3f314b397f192820343301cee27",
+    "selected_documents": 26
+  },
+  {
+    "repo": "huggingface/accelerate",
+    "tag": "v1.10.1",
+    "commit": "623cc0ba588d192c77758939a6e340adf07edd4f",
+    "archive_sha256": "2042861e89db499c0f65b2227bd7f03d073e99058f1df1c0452cd78d9899565f",
+    "selected_documents": 40
+  }
+]
